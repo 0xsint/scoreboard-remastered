@@ -15,7 +15,7 @@ local DEFAULTS = {
     chatSummary = true,
     maxHistory = 20,       -- full scoreboards kept (10 on console); older matches stay as records
     gamepadOpenKey = "right_stick", -- button added to the native gamepad scoreboard
-    replaceNativeScoreboard = true, -- our table instead of the native in-game scoreboard (UI/Replace.lua)
+    replaceNativeScoreboard = true, -- our table instead of the native scoreboards (UI/Replace.lua)
     consoleLayout = "table", -- gamepad scoreboard: "table" (the PC table) or "list" (native list screen)
     maxRecords = 500,      -- match database records (150 on console)
     maxPlayers = 1000,     -- player index entries (400 on console)
@@ -50,6 +50,7 @@ local function RegisterEvents()
         SBR.MatchLog:StartBackgroundCompaction()
         SBR.InventoryHook:Install()
         SBR.LibFights:Init()
+        SBR.RegisterDefaultKeys()
         M("activated: inventory, LibFights")
         SBR.MatchLog:OnPlayerActivated()
         SBR.ReportUI:OnPlayerActivated()
@@ -64,6 +65,7 @@ local function RegisterEvents()
     end)
     On("EVENT_BATTLEGROUND_STATE_CHANGED", function(_, previousState, currentState)
         SBR.MatchLog:OnStateChanged(previousState, currentState)
+        if SBR.Battleground:IsPostGame(currentState) then SBR.Replace:OnMatchFinished() end
     end)
     On("EVENT_BATTLEGROUND_SCOREBOARD_UPDATED", function() SBR.MatchLog:RequestSnapshot() end)
     On("EVENT_BATTLEGROUND_KILL", function(_, ...) SBR.MatchLog:OnKill(...) end)

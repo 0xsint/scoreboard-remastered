@@ -32,8 +32,8 @@ local function Options()
           choices = openKeyChoices, values = openKeyValues,
           get = function() return sv.gamepadOpenKey end,
           set = function(v) sv.gamepadOpenKey = v; SBR.Gamepad:RemoveOpenKeybind() end },
-        { type = "checkbox", name = "Replace the native scoreboard",
-          tooltip = "The scoreboard key opens Scoreboard Remastered instead of ESO's in-game scoreboard. The end-of-match scoreboard stays ESO's.",
+        { type = "checkbox", name = "Replace the native scoreboards",
+          tooltip = "The scoreboard key opens Scoreboard Remastered instead of ESO's, and it also opens when the match ends, where Y / Triangle leaves the battleground.",
           get = function() return SBR.Replace:IsEnabled() end, set = function(v) SBR.Replace:SetEnabled(v) end },
         { type = "dropdown", name = "Gamepad: scoreboard layout",
           tooltip = "Table: the same table as on PC, with the selected player's details beside it. List: ESO's gamepad list screen with tabs.",
@@ -52,6 +52,9 @@ local function Options()
               sv.scale = v / 100
               if SBR.Window.control and SBR.Window.mode == "keyboard" then SBR.Window.control:SetScale(sv.scale) end
           end },
+        { type = "checkbox", name = "Cute animations",
+          tooltip = "Windows spring open, lists fade in, numbers count up, and hearts fall when you win. Turn off for a still screen.",
+          get = function() return sv.cuteAnimations ~= false end, set = function(v) sv.cuteAnimations = v end },
         { type = "checkbox", name = "Group rows by team",
           get = function() return sv.groupByTeam end, set = function(v) sv.groupByTeam = v; refresh() end },
         { type = "checkbox", name = "Hide columns that are all zero",
